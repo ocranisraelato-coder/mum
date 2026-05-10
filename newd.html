@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mum ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+
+  /* Pink luxury background */
+  background: radial-gradient(circle at top, #ff4d8d, #ff85a2, #2b0a3d);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  color: white;
+}
+
+/* glowing orbs */
+.orb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: float 8s infinite alternate;
+}
+
+.orb:nth-child(1) { top: 10%; left: 10%; }
+.orb:nth-child(2) { bottom: 10%; right: 10%; animation-delay: 2s; }
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-40px); }
+}
+
+/* CARD */
+.card {
+  width: 90%;
+  max-width: 650px;
+  padding: 50px;
+  text-align: center;
+
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(18px);
+
+  border-radius: 25px;
+  border: 1px solid rgba(255,255,255,0.2);
+
+  box-shadow: 0 0 40px rgba(255, 0, 120, 0.3);
+  z-index: 2;
+
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TEXT */
+h1 {
+  font-size: 2.3rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px rgba(255,105,180,0.6);
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  color: rgba(255,255,255,0.9);
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #ff4d8d, #ff85a2);
+  color: white;
+  font-weight: bold;
+
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255,105,180,0.6);
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  bottom: -50px;
+  color: #ffb6d9;
+  animation: rise 7s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* message */
+.hidden {
+  margin-top: 15px;
+  display: none;
+  color: #fff;
+  font-weight: bold;
+}
+
+.show {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb"></div>
+<div class="orb"></div>
+
+<div class="card">
+
+  <h1>Happy Birthday 🎉<br>Mrs. Francisca Acheampomaa Ocran</h1>
+
+  <p>
+    Celebrating 48 beautiful years of strength, love, and grace.<br>
+    You are deeply appreciated and loved beyond words ❤️
+  </p>
+
+  <div class="buttons">
+    <button onclick="showMessage()">Message 💌</button>
+    <button onclick="celebrate()">Celebrate 🎂</button>
+  </div>
+
+  <div id="msg" class="hidden">
+    Happy 48th Birthday Mum ❤️<br>
+    May your life continue to shine with joy, peace, and blessings.
+  </div>
+
+</div>
+
+<script>
+
+// floating hearts
+function hearts() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+setInterval(hearts, 300);
+
+// show message
+function showMessage() {
+  document.getElementById("msg").classList.add("show");
+}
+
+// celebration
+function celebrate() {
+  alert("🎉 Happy 48th Birthday Mum 🎉");
+}
+
+</script>
+
+</body>
+</html>
